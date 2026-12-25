@@ -18,7 +18,7 @@ export function start(canvas){
  const geo=k=>{const[o,n]=PARTS[k],p=new Float32Array(n*3);for(let i=0;i<n*3;i++)p[i]=raw[o*3+i]/20;
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.computeVertexNormals();return g};
  const mat=(color,rough,metal=0)=>new T.MeshStandardMaterial({color,roughness:rough,metalness:metal});
- const shell=mat('#d6dad8',.55),dark=mat('#2a2f2d',.5),steel=mat('#8d9693',.35,.7),deck=mat('#4a524e',.6),green=mat('#1fcf62',.45),tire=new T.MeshStandardMaterial({vertexColors:true,roughness:.75});
+ const shell=mat('#d6dad8',.55),dark=mat('#2a2f2d',.5),steel=mat('#8d9693',.35,.7),deck=mat('#d8b98a',.75),green=mat('#1fcf62',.45),tire=new T.MeshStandardMaterial({vertexColors:true,roughness:.75});
  const add=(parent,g,m)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;parent.add(o);return o};
 
  const car=new T.Group();car.position.y=RADIUS;scene.add(car);
@@ -40,7 +40,9 @@ export function start(canvas){
  const top=new T.Group();car.add(top);
  const box=(w,h,d,x,y,z,m)=>{const o=add(top,new T.BoxGeometry(w,h,d),m);o.position.set(x,y-RADIUS,z);return o};
  const tube=(r,h,x,y,z,m)=>{const o=add(top,new T.CylinderGeometry(r,r,h,32),m);o.position.set(x,y-RADIUS,z);return o};
- box(44,5,280,0,220.5,27,deck);for(const z of[-55,30])for(const x of[-14,14])tube(3.5,88,x,176,z,steel);
+ {const o=new T.Shape([[-42,120],[-22,140],[22,140],[42,120],[42,-120],[22,-140],[-22,-140],[-42,-120]].map(v=>new T.Vector2(...v)));
+  add(top,new T.ExtrudeGeometry(o,{depth:5,bevelEnabled:false}).rotateX(-Math.PI/2),deck).position.set(0,218-RADIUS,27)}
+ for(const z of[-55,30])for(const x of[-14,14])tube(3.5,88,x,176,z,steel);
  box(60,26,18,0,205,156,dark);box(60,26,18,0,205,-101,dark);
  for(const[z,d]of[[165,1],[-110,-1]]){const l=tube(8,6,0,203.2,z+d*2,steel);l.rotation.x=Math.PI/2}
  tube(27,20,0,208,128,dark);tube(24,16,0,188,128,green);
