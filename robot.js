@@ -64,11 +64,11 @@ export function start(canvas){
  // LiDAR hangs under the front; brass standoffs hold it
  for(const x of[-24,24])for(const z of[117,163])rod(2.6,[x,231,z],[x,243,z],brass);
  box(58,26,58,0,218,139.7,plastic);rod(26,[0,205,139.7],[0,178,139.7],plate);rod(26.4,[0,191,139.7],[0,185,139.7],mat('#0b0d0d',.15,.2));
- // cameras, front level and rear tipped back
+ // cameras, both tipped 18 degrees toward the ground
  const eye=(z,f,tilt)=>{const g=new T.Group();g.position.set(0,259-RADIUS,z);g.rotation.x=tilt;top.add(g);const part=(geo,m,x,y,d)=>{const o=add(g,geo,m);o.position.set(x,y,d);return o};
   part(new T.BoxGeometry(76,27,20),plastic,0,2,0);part(new T.BoxGeometry(44,17,14),plastic,0,-1,f*14);part(new T.CylinderGeometry(8.5,8.5,6,28).rotateX(Math.PI/2),plate,0,1,f*22);part(new T.CylinderGeometry(5.5,5.5,1.5,24).rotateX(Math.PI/2),mat('#26343f',.08,.6),0,1,f*25.6);
   part(new T.BoxGeometry(30,14,10),plastic,0,-15,-f*2)};
- eye(148,1,0);eye(-60,-1,.32);
+ const down=T.MathUtils.degToRad(18);eye(148,1,down);eye(-60,-1,-down);
  // electronics: Nucleo case in front, Raspberry Pi on its battery behind, a motor driver on each side
  box(128,28,66,0,133,104,plastic);for(let i=0;i<9;i++)box(5,.8,34,-48+i*12,147.3,108,plate);for(let i=0;i<10;i++)box(4,12,.8,-46+i*10,134,137.3,plate);
  box(82,24,54,0,134,-30,blue);for(const y of[150,164])box(88,2,58,0,y,-30,pcb);box(40,11,34,-8,171,-26,white);box(16,13,18,30,172,-46,steel);box(16,13,18,30,172,-26,steel);
