@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>James Green portfolio</title>
+<meta name="claude:search" content="Engineering portfolio website for James Green, an Electronic Systems Engineering Technology student at Cal Poly Pomona. Case studies in robotics simulation, embedded motor control, PCB design and industrial automation, with videos, plots and photos, plus skills, experience and contact details. Opens on a cobalt page with a playable LED roulette board.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Robotics, motor control, PCB design and industrial automation projects by James Green, Cal Poly Pomona.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111215);--ink:light-dark(#14161b,#f1f1ee);--mute:light-dark(#565a64,#b0b3ba);--panel:light-dark(#f3f3f1,#1b1d21);--line:light-dark(#d9d9d5,#34373d);--blue:light-dark(#1b3fc2,#1a37a6);--link:light-dark(#1b3fc2,#9db4ff);--red:#d9261c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,52px)}h2{font-size:clamp(31px,4vw,44px)}h3{font-size:23px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--link)}img,video{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding-block:clamp(44px,6vw,84px)}.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.blue{background:var(--blue);color:#fff}.blue a{color:#fff}.panel{background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+nav .wrap{display:flex;gap:24px;align-items:center}
+nav b{font:700 20px "Barlow Semi Condensed",sans-serif;flex:none}nav b a{display:block;padding:12px 0}
+nav div div{display:flex;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;flex:none;padding:12px 10px;line-height:22px}nav div div a:hover{text-decoration:underline}
+#top{padding-block:clamp(24px,3.5vw,48px) clamp(40px,5vw,64px)}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+#top p{font-size:19px;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:2px solid #fff;border-radius:6px;font-weight:600;text-decoration:none}
+.btn.solid{background:#fff;color:#1b3fc2}
+.board{position:relative;width:min(100%,560px);margin-inline:auto}
+.board svg{display:block;width:100%;height:auto;overflow:visible}
+#spin{position:absolute;left:50%;top:50%;translate:-50% -50%;width:21%;min-width:76px;aspect-ratio:1;border-radius:50%;border:4px solid #c9ccd2;background:var(--red);color:#fff;font:700 clamp(18px,2.2vw,24px) "Barlow Semi Condensed",sans-serif;cursor:pointer;box-shadow:inset 0 -6px 0 #0003}
+#spin:active{box-shadow:inset 0 4px 0 #0003}#spin:disabled{background:#8f1a14;cursor:default}
+.led{opacity:.42}.led.on{opacity:1}.halo{opacity:0}.on .halo{opacity:.5}
+.cap{font-size:15px;color:var(--mute);margin:10px 0 0;max-width:62ch}.blue .cap{color:#e4e9ff;text-align:center;margin-inline:auto}
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+.idx a{color:inherit;text-decoration:none;padding:18px 20px 22px 0;border-bottom:1px solid var(--line)}
+.idx a+a{padding-left:20px;border-left:1px solid var(--line)}
+.idx .num{font-size:clamp(34px,4vw,50px);display:block;color:var(--link)}.idx strong{display:block;margin-top:8px;font-size:19px}.idx a:hover strong{text-decoration:underline}
+.idx span:last-child{color:var(--mute);font-size:15px;line-height:1.4;display:block}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:end;margin-bottom:32px}
+.head p{margin:14px 0 0;font-size:19px}
+dl{margin:0;font-size:15px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}dt{font-weight:600}dd{margin:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,3vw,40px);align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,40px)}
+.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+figure{margin:0}figure>button{all:unset;cursor:zoom-in;display:block;width:100%}figure>button:focus-visible{outline:3px solid var(--red)}
+figure img,figure video{border-radius:4px;background:#fff}.plate{padding:14px;background:#fff;border:1px solid var(--line);border-radius:4px}
+.gap{margin-top:36px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0 0 36px;border-top:3px solid var(--ink);padding-top:16px}
+.stats .num{font-size:clamp(30px,3.6vw,44px);display:block}.stats span:last-child{font-size:15px;line-height:1.35;color:var(--mute);display:block;margin-top:4px}
+.text h3{margin:0 0 8px}.text h3:not(:first-child){margin-top:26px}
+.bars{margin:16px 0 0;display:grid;gap:12px;font-size:15px}.bars div{display:grid;gap:4px}.bars i{display:block;height:20px;background:var(--mute);border-radius:2px;min-width:5px}.bars .me i{background:var(--red)}
+.credit{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:32px;max-width:none}
+.more article{border-top:3px solid var(--ink);padding-top:16px}.more figure{margin-bottom:16px}.more h3{margin-bottom:8px}
+.more figure img{aspect-ratio:3/2;object-fit:cover}.more .fit img{object-fit:contain;padding:8px;border:1px solid var(--line)}
+.tag{font-size:15px;color:var(--mute);margin:0 0 6px}
+.skills div{border-top:1px solid var(--line);padding:14px 0}.skills p{margin:4px 0 0;color:var(--mute)}
+.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 24px;border-top:1px solid var(--line);padding:16px 0}.job time{color:var(--mute);font-size:15px;padding-top:3px}.job p{margin:4px 0 0;color:var(--mute)}
+dialog{border:0;padding:0;background:#fff;max-width:96vw;max-height:94vh;border-radius:6px;overflow:auto}dialog::backdrop{background:#000c}dialog img{width:auto;max-width:96vw;max-height:84vh;margin:auto}
+dialog button{position:sticky;top:0;display:block;width:100%;min-height:44px;border:0;background:#14161b;color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
+footer{padding-block:20px;font-size:15px;background:#0c1c5c;color:#e4e9ff}
+@media(max-width:860px){#top .wrap,.head,.two,.wide{grid-template-columns:minmax(0,1fr)}.board{width:min(100%,460px)}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.idx,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.idx a:nth-child(3){padding-left:0;border-left:0}.portrait{max-width:420px}}
+@media(max-width:560px){.three{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Main"><div class="wrap"><b><a href="#top">James Green</a></b><div><a href="#robotics">Robotics</a><a href="#motor">Controls</a><a href="#roulette">PCB</a><a href="#automation">Automation</a><a href="#more">More work</a><a href="#about">Résumé</a><a href="#contact">Contact</a></div></div></nav>
+<main>
+<header id="top" class="blue"><div class="wrap">
+<div><h1>I build electronics and make them move</h1>
+<p style="margin-top:18px">I’m James Green, an Electronic Systems Engineering Technology student at Cal Poly Pomona. I work across circuit boards, motor control, industrial drives and robot software.</p>
+<p>I expect to graduate in fall 2027.</p>
+<div class="acts"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="https://www.linkedin.com/in/james-green-5748b8322/">LinkedIn</a></div></div>
+<div><div class="board"><svg id="wheel" viewBox="0 0 600 600" role="img" aria-label="Drawing of a round black circuit board with a ring of 38 red, blue and green LEDs"></svg><button id="spin" type="button">Spin</button></div>
+<p class="cap" id="said" aria-live="polite">Press Spin to run the LED roulette wheel I laid out in Altium.</p></div>
+</div></header>
+
+<section id="work" class="band" style="padding-bottom:0"><div class="wrap"><h2 style="margin-bottom:24px">Four projects, four results</h2><div class="idx">
+<a href="#robotics"><span class="num">0.36 in</span><strong>Robot navigation</strong><span>Largest drift from center over a 100 ft simulated tunnel</span></a>
+<a href="#motor"><span class="num">0.6 s</span><strong>Embedded motor control</strong><span>Time for the unloaded motor to settle at commanded speed</span></a>
+<a href="#roulette"><span class="num">38 LEDs</span><strong>Custom circuit board</strong><span>Laid out, assembled and housed in a 3D-printed case</span></a>
+<a href="#automation"><span class="num">3-phase</span><strong>Industrial automation</strong><span>Induction motor on a variable-frequency drive and PLC</span></a>
+</div></div></section>
+
+<section id="robotics" class="band"><div class="wrap">
+<div class="head"><div><h2>A farm robot that stays on course when its sensors fail</h2><p>I designed the sensing, control and path planning for a delivery robot in a simulated Mars farm, then tested each part in CoppeliaSim with noise and faults added on purpose.</p></div>
+<dl><dt>Role</dt><dd>Individual project</dd><dt>When</dt><dd>December 2026, ETE 4851</dd><dt>Tools</dt><dd>Python, CoppeliaSim, extended Kalman filter, A*, Dijkstra</dd></dl></div>
+<div class="stats"><div><span class="num">46 ft</span><span>Distance before the robot hit the wall with no control</span></div><div><span class="num">0.36 in</span><span>Largest drift with my controller over the full 100 ft</span></div><div><span class="num">0.63 in</span><span>Largest drift with a camera or ultrasonic fault</span></div><div><span class="num">3.5 in</span><span>Stopping distance from a station, inside the 10 cm limit</span></div></div>
+<div class="two wide"><figure><video controls playsinline preload="none" poster="img/poster-centering.jpg" width="960" height="720" src="video/centering.mp4" aria-label="Five simulated tunnel runs, including three sensor faults"></video><figcaption class="cap">Five runs: no control, normal, camera failure, ultrasonic failure, and a camera knocked 2 inches out of line.</figcaption></figure>
+<div class="text"><h3>The problem</h3><p>The robot is 3 ft wide and the glass tunnel is 7 ft wide. Sunlight can blind a camera, and most of a lidar beam passes straight through glass.</p>
+<h3>What I designed</h3><p>A stereo camera and four ultrasonic sensors each measure the robot’s offset from center. A Kalman filter combines them with the gyro and wheel encoders. If two sources disagree, a two-out-of-three vote drops the bad one and the robot slows down.</p>
+<h3>The result</h3><p>In every fault run the robot detected the failure and finished on its remaining sensors.</p></div></div>
+<div class="two gap"><figure><video controls playsinline preload="none" poster="img/poster-passing.jpg" width="960" height="720" src="video/passing.mp4" aria-label="Two robots passing each other in a tunnel"></video><figcaption class="cap">Two robots pass with 4 inches between them. In the second run one can’t move over, so both stop about 7 ft apart.</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="img/poster-delivery.jpg" width="960" height="720" src="video/delivery.mp4" aria-label="Robot delivering crops to two stations"></video><figcaption class="cap">Autonomous delivery to two stations. All 24 crops landed. The run also exposed control panels missing from the map, so I moved the approach earlier to clear them.</figcaption></figure></div>
+<div class="two gap"><figure><button type="button"><img loading="lazy" class="plate" src="img/robot-circles.webp" width="1100" height="1100" alt="Dome floor filled with circles, with the planned path to six stations in red"></button><figcaption class="cap">The planned path to six stations. Every circle is big enough for the robot to turn in.</figcaption></figure>
+<div class="text"><h3>Planning with far fewer steps</h3><p>I filled the open floor with circles, linked them where they overlap, and ran A* across the links. A uniform grid of 6-inch cells found a route of similar length but needed about 67 times more search.</p>
+<div class="bars" role="img" aria-label="Nodes checked: 49 with circles, 3,287 with a grid"><div class="me"><span><strong>49</strong> nodes checked with circles (159 ft route)</span><i style="width:1.5%"></i></div><div><span><strong>3,287</strong> nodes checked with a grid (about 161 ft route)</span><i style="width:100%"></i></div></div>
+<h3>Control loop</h3><figure><button type="button"><img loading="lazy" class="plate" src="img/robot-control.webp" width="1429" height="766" alt="Block diagram of the centring controller, wheel PIDs, sensor checks and Kalman filter"></button><figcaption class="cap">My control diagram, from the center-line target to the wheel speeds and back through the filter.</figcaption></figure></div></div>
+<p class="credit">The mission brief and the robot, tunnel and dome 3D models were supplied by the course. All results are from simulation.</p>
+</div></section>
+
+<section id="motor" class="band panel"><div class="wrap">
+<div class="head"><div><h2>Closed-loop speed control for a real DC motor</h2><p>We built the whole loop on the bench: motor driver, speed feedback circuit, measured motor model, and a controller running on an STM32 Nucleo board.</p></div>
+<dl><dt>Role</dt><dd>Two-person lab team</dd><dt>When</dt><dd>Fall 2026, ETE 3501L</dd><dt>Tools</dt><dd>MATLAB, Simulink, STM32 Nucleo, LM331, PWM</dd></dl></div>
+<div class="two wide"><figure><button type="button"><img src="img/motor-bench.jpg" loading="lazy" width="1400" height="916" alt="Motor on a white PVC stand wired to a breadboard, Nucleo board, power supply and laptop"></button><figcaption class="cap">The bench: motor and weighted arm on a PVC stand, driver and feedback circuits, Nucleo board and 12 V supply.</figcaption></figure>
+<div class="text"><h3>Measure first</h3><p>We calibrated the frequency-to-voltage feedback circuit at 45 points. It was almost perfectly linear, with R² of 0.99998.</p>
+<h3>Check the model against the motor</h3><p>MATLAB’s system identification tool reported a 100% fit, but its model was about 50 times faster than the real motor. We refitted it to a measured step and got a time constant of 0.18 s.</p>
+<h3>Tune on hardware</h3><p>With no load, the motor reached its commanded speed with under 1% overshoot and settled in about 0.6 s, with steady error within 0.5%.</p></div></div>
+<div class="two gap"><figure><button type="button"><img class="plate" loading="lazy" src="img/motor-stepfit.webp" width="1300" height="648" alt="Measured motor step response with a first-order fit"></button><figcaption class="cap">Measured motor speed and the corrected first-order model.</figcaption></figure>
+<figure><button type="button"><img class="plate" loading="lazy" src="img/motor-pid.webp" width="1500" height="612" alt="Root locus and step response of the tuned PID design"></button><figcaption class="cap">PID design on the course’s reference motor model. Raising the derivative gain cut overshoot from 19.9% to 1.0% and settling time from 0.58 s to 0.26 s.</figcaption></figure></div>
+<div class="two gap"><figure><video controls playsinline preload="none" poster="img/poster-motor.jpg" width="960" height="540" src="video/motor.mp4" aria-label="Motor running while the arm is touched and tilted"></video><figcaption class="cap">Disturbing the running motor by touching and tilting the arm. No sound.</figcaption></figure>
+<div class="text"><h3>What limited it</h3><p>With a 49 g weight on the arm and different gains, the motor took about 16 s to reach full speed. When we tilted it, gravity swung the speed between about 79% and 90% on every turn.</p><p>The drive was already at 100%, so the controller had nothing left to give. For the next version I would leave headroom by running below the motor’s top speed or raising the supply voltage.</p></div></div>
+</div></section>
+
+<section id="roulette" class="band"><div class="wrap">
+<div class="head"><div><h2>An LED roulette wheel, from schematic to finished object</h2><p>I took a 38-LED game through the full hardware process: schematic, two-layer board, assembly and a 3D-printed case.</p></div>
+<dl><dt>Role</dt><dd>Individual project</dd><dt>When</dt><dd>January to May 2026, ETE 2721L</dd><dt>Tools</dt><dd>Altium Designer, Fusion 360, 3D printing, soldering</dd></dl></div>
+<div class="two wide"><figure><button type="button"><img loading="lazy" src="img/roulette-built.jpg" width="1400" height="1050" alt="Finished roulette wheel: black round circuit board with red, blue and green LEDs on a white case"></button><figcaption class="cap">The finished wheel, with a fortune cookie slip that suited it.</figcaption></figure>
+<div class="text"><h3>How it works</h3><p>A 555 timer produces clock pulses. Two CD4017 decade counters turn them into a moving light, and five transistors let the counters address 38 LEDs. Pressing the button starts a spin that slows to a stop.</p>
+<h3>What went wrong</h3><p>Some counter outputs were wired incorrectly, so the light skipped LEDs instead of making a full circle. I traced the fault by comparing the schematic with the board layout.</p>
+<h3>What I changed about how I work</h3><p>Check every net against the schematic before ordering or soldering a board. A few wrong connections were enough to change how the whole circuit behaved.</p></div></div>
+<div class="three gap"><figure><button type="button"><img loading="lazy" class="plate" src="img/roulette-schematic.webp" width="1146" height="905" alt="Altium schematic with timer, two counters and LED matrix"></button><figcaption class="cap">Schematic in Altium.</figcaption></figure>
+<figure><button type="button"><img loading="lazy" class="plate" src="img/roulette-3d.webp" width="945" height="692" alt="3D render of the round circuit board"></button><figcaption class="cap">3D check of the board before assembly.</figcaption></figure>
+<figure><button type="button"><img loading="lazy" class="plate" src="img/roulette-enclosure.webp" width="982" height="547" alt="Fusion 360 model of the board mounted on its round enclosure"></button><figcaption class="cap">Board and enclosure in Fusion 360.</figcaption></figure></div>
+<p class="credit">The circuit is based on the LED roulette kit by Slotman Customs. I redrew it in Altium, laid out my own version of the board and designed the case. The wheel at the top of this page shows the full circle the light was meant to make.</p>
+</div></section>
+
+<section id="automation" class="band panel"><div class="wrap">
+<div class="head"><div><h2>Running industrial motors from a drive, a PLC and a robot arm</h2><p>A summer of hands-on automation: relay logic, sensors, stepper drives, three-phase motors and a UR3 pick-and-place cell.</p></div>
+<dl><dt>Role</dt><dd>Lab team member</dd><dt>When</dt><dd>June to August 2026, ETE 4901L</dd><dt>Tools</dt><dd>ABB ACS150 drive, CLICK PLC, UR3 robot, relays, optocouplers</dd></dl></div>
+<div class="two wide"><figure><button type="button"><img loading="lazy" src="img/vfd-bench.jpg" width="1400" height="788" alt="ABB drive wired to a three-phase supply and squirrel-cage induction motor on a lab bench"></button><figcaption class="cap">Three-phase supply, ABB drive and squirrel-cage induction motor, with the control inputs brought out to a breadboard.</figcaption></figure>
+<div class="text"><h3>Variable-frequency drive</h3><p>We wired the drive between the three-phase supply and the motor, then moved control off the front panel. Its 24 V inputs start the motor, reverse it and select preset speeds, and an analog signal sets the speed directly.</p>
+<h3>Adding the PLC</h3><p>Next we connected a PLC to the drive’s control inputs, so program logic could take the place of hand-moved wires.</p>
+<h3>UR3 robot cell</h3><p>I developed and tested the sequence for a UR3 arm, conveyor and part sensors: detect the part, stop the belt, pick and place. I also completed the Universal Robots CB3 e-Learning course in July 2026.</p></div></div>
+<div class="two gap"><figure class="portrait"><video controls playsinline preload="none" poster="img/poster-vfd.jpg" width="480" height="854" src="video/vfd.mp4" aria-label="Drive display showing output frequency while the motor runs in reverse"></video><figcaption class="cap">The drive display climbing to 16.7 Hz with the motor in reverse. No sound.</figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="img/vfd-plc.jpg" width="1400" height="879" alt="PLC wired through a breadboard to the ABB drive"></button><figcaption class="cap">The PLC, at left, wired through a breadboard to the drive.</figcaption></figure></div>
+</div></section>
+
+<section id="more" class="band"><div class="wrap"><h2 style="margin-bottom:28px">More work</h2><div class="two more">
+<article><figure><button type="button"><img loading="lazy" src="img/cinema-concept.jpg" width="1300" height="867" alt="Concept rendering of a low black robot with four Mecanum wheels carrying a camera"></button><figcaption class="cap">Concept rendering, not a built prototype.</figcaption></figure><p class="tag">Senior design, in progress. Completion planned for May 2027.</p><h3>CINEMA camera robot</h3><p>A low robot that repeats smooth ground-level camera moves. On a four-person team, I’m responsible for power, embedded motor control, localization and autonomous shot software. The plan pairs a Raspberry Pi 5 with an STM32 Nucleo, and an emergency stop that works without software.</p></article>
+<article><figure class="fit"><button type="button"><img loading="lazy" src="img/acc-result.webp" width="1200" height="965" alt="Simulated speeds, following gap and acceleration for adaptive cruise control"></button><figcaption class="cap">The car cruises at 30 m/s, then follows a slower car at 15 m/s.</figcaption></figure><p class="tag">Four-person team, 2026</p><h3>Adaptive cruise control</h3><p>A Simulink model that holds a set speed and keeps a safe gap. It settled at 32.6 m against a 32.5 m target with no collision, even when the lead car slowed to 5 m/s. An early version ran away because the integral gain had the wrong sign; the closed-loop poles showed why.</p></article>
+<article><figure class="fit"><button type="button"><img loading="lazy" src="img/field-kalman.webp" width="1400" height="839" alt="Noisy wheel speed readings compared with the filtered estimate"></button><figcaption class="cap">Raw encoder speed in red, filtered estimate in blue.</figcaption></figure><p class="tag">Individual project, 2026</p><h3>Crop inspection robot</h3><p>A design and simulation of a four-wheel robot that visits all 30 plants in a field and returns to its start in 98 seconds. A Kalman filter cut the error in simulated wheel speed by 84%.</p></article>
+<article><figure><button type="button"><img loading="lazy" src="img/comms-am.jpg" width="1100" height="825" alt="Oscilloscope showing an AM signal in yellow and the recovered tone in green"></button><figcaption class="cap">AM signal in yellow and the recovered tone in green.</figcaption></figure><p class="tag">Communications lab, 2026</p><h3>AM demodulation</h3><p>Recovered sine, square and triangle signals with a diode envelope detector at 10%, 50% and 100% modulation, and worked out the capacitor limit that avoids distorting the signal.</p></article>
+</div>
+<div class="two gap"><div><h3>Autonomous vehicle competition</h3><p style="margin-top:8px">I was team lead and ran simulation for a five-person team building a small outdoor autonomous vehicle in fall 2026. The car used a high-level computer for decisions and an STM32 board for the motors.</p></div><div><h3>A lesson I reused</h3><p style="margin-top:8px">In testing for the ramp race, the car drifted out of its lane when it relied on its motion sensor alone. That is why my farm robot has two independent ways to find center.</p></div></div>
+</div></section>
+
+<section id="about" class="band panel"><div class="wrap"><div class="two"><div><h2 style="margin-bottom:20px">Experience</h2>
+<div class="job"><time>Aug 2026 to present</time><div><h3>Laboratory and Teaching Assistant</h3><p>Cal Poly Pomona. I guide students through building, testing and troubleshooting circuits in Transistors and Electronic Devices and in Digital Logic and Circuit Design.</p></div></div>
+<div class="job"><time>Jan 2025 to present</time><div><h3>Junior Golf Field Representative</h3><p>PGA of America. I set up and run junior tournaments and apply the rules of competition.</p></div></div>
+<div class="job"><time>May to Aug 2025</time><div><h3>Sales and Warehouse Management Intern</h3><p>Walters Wholesale Electric. I managed receiving and inventory checks, helped customers choose electrical products and cut wire to specification.</p></div></div>
+<h2 style="margin:36px 0 20px">Education and leadership</h2>
+<div class="job"><time>Expected fall 2027</time><div><h3>B.S. Electronic Systems Engineering Technology</h3><p>California State Polytechnic University, Pomona</p></div></div>
+<div class="job"><time>2026 to 2027</time><div><h3>Treasurer</h3><p>Digital @ Cal Poly Pomona</p></div></div>
+<div class="job"><time>2025 to 2026</time><div><h3>Treasurer</h3><p>Southern California Engineering Technology Association</p></div></div></div>
+<div class="skills"><h2 style="margin-bottom:20px">Skills</h2>
+<div><h3>Circuit and board design</h3><p>Altium Designer, KiCad, schematic capture, PCB layout, digital logic, prototyping, soldering, troubleshooting and repair</p></div>
+<div><h3>Controls and embedded</h3><p>MATLAB, Simulink, PID tuning, system identification, STM32 Nucleo, PWM motor drives, encoders</p></div>
+<div><h3>Robotics</h3><p>Python, CoppeliaSim, path planning, Kalman filtering, sensor fusion</p></div>
+<div><h3>Industrial automation</h3><p>CLICK PLC programming, relay logic, variable-frequency drives, stepper drives, UR3 robot programming</p></div>
+<div><h3>Mechanical design</h3><p>Fusion 360, enclosure design, 3D printing</p></div>
+<div><h3>Test and measurement</h3><p>Oscilloscopes, function generators, LabVIEW, data analysis in Excel</p></div>
+<div><h3>Certificates</h3><p>Universal Robots CB3 e-Learning, July 2026<br>Statistics Foundations 1, LinkedIn Learning, September 2026</p></div></div></div></div></section>
+
+<section id="contact" class="band blue"><div class="wrap"><h2>Let’s talk about your next build</h2><p style="font-size:19px;margin-top:16px">I’m glad to go through any of these projects in more detail.</p><div class="acts"><a class="btn solid" href="mailto:jpgreen@cpp.edu">jpgreen@cpp.edu</a><button class="btn" id="copy" type="button" style="background:none;color:#fff;font:600 17px Barlow,sans-serif;cursor:pointer">Copy email</button><a class="btn" href="https://www.linkedin.com/in/james-green-5748b8322/">LinkedIn</a></div></div></section>
+</main><footer><div class="wrap">James Green, 2026</div></footer>
+<dialog id="zoom" aria-label="Enlarged image"><button type="button">Close</button><img alt=""></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const order='0 28 9 26 30 11 7 20 32 17 5 22 34 15 3 24 36 13 1 00 27 10 25 29 12 8 19 31 18 6 21 33 16 4 23 35 14 2'.split(' ');
+const colour=i=>i%19===0?'green':(i<19?i%2===0:i%2===0)?'red':'blue';
+const fill={red:'#ff2d20',blue:'#3f7dff',green:'#35d65b'};
+const at=(i,r)=>{const a=i/38*2*Math.PI;return[300+r*Math.sin(a),300-r*Math.cos(a)]};
+const chip=(x,y,w,h,t,n)=>{let p='';for(let k=0;k<n;k++){const yy=y+10+k*(h-20)/(n-1);p+=`<path d="M${x-9} ${yy}H${x+w+9}" stroke="#b9bdc6" stroke-width="4"/>`}return p+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#2b2e36" stroke="#4b505c"/><circle cx="${x+w/2}" cy="${y+9}" r="4" fill="#15171c"/><text x="${x+w/2}" y="${y+h/2+5}" transform="rotate(-90 ${x+w/2} ${y+h/2})" text-anchor="middle" fill="#c9ccd4" font-size="14">${t}</text>`};
+let s='<ellipse cx="306" cy="314" rx="290" ry="288" fill="#0a1c66"/><circle cx="300" cy="300" r="290" fill="#17191f"/><circle cx="300" cy="300" r="284" fill="none" stroke="#3a3e49" stroke-width="2"/>';
+order.forEach((n,i)=>{const[a,b]=at(i,208),[c,d]=at(i,140+(i%3)*14);s+=`<path d="M${a} ${b}L${c} ${d}" stroke="#2c303a" stroke-width="3" fill="none"/>`});
+for(const[x,y]of[4.5,14.5,23.5,33.5].map(i=>at(i,268)))s+=`<circle cx="${x}" cy="${y}" r="9" fill="#c3c7cf"/><path d="M${x-5} ${y}h10M${x} ${y-5}v10" stroke="#6d727e" stroke-width="3"/>`;
+s+=chip(172,235,42,130,'CD4017',8)+chip(386,235,42,130,'CD4017',8)+chip(279,150,42,64,'555',4);
+for(let k=0;k<5;k++){const x=232+k*34;s+=`<path d="M${x-13} 432a13 13 0 0 1 26 0z" fill="#2b2e36" stroke="#4b505c"/><rect x="${x-4}" y="392" width="8" height="22" rx="3" fill="#6fa3c9"/>`}
+order.forEach((n,i)=>{const[x,y]=at(i,215),[u,v]=at(i,250),c=fill[colour(i)];s+=`<g class="led" id="l${i}"><circle class="halo" cx="${x}" cy="${y}" r="27" fill="${c}"/><circle cx="${x}" cy="${y}" r="14" fill="${c}"/><circle cx="${x-4}" cy="${y-5}" r="4" fill="#fff" opacity=".6"/></g><text x="${u}" y="${v+5}" transform="rotate(${i/38*360} ${u} ${v})" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">${n}</text>`});
+$('wheel').innerHTML=s;
+let pos=0;const light=i=>{$('l'+pos).classList.remove('on');pos=i%38;$('l'+pos).classList.add('on')};light(0);
+$('spin').onclick=()=>{const b=$('spin'),end=()=>{b.disabled=false;$('said').textContent=`Landed on ${order[pos]}, ${colour(pos)}.`};
+ let left=76+Math.floor(Math.random()*38);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){light(pos+left);return end()}
+ b.disabled=true;$('said').textContent='Spinning';
+ const step=()=>{light(pos+1);if(--left<=0)return end();setTimeout(step,left>30?22:22+(30-left)**2*.32)};step()};
+const z=$('zoom'),zi=z.querySelector('img');
+document.querySelectorAll('figure>button').forEach(b=>{const m=b.querySelector('img');b.setAttribute('aria-label','Enlarge: '+m.alt);b.onclick=()=>{zi.src=m.getAttribute('src');zi.alt=m.alt;z.showModal()}});
+z.onclick=()=>z.close();
+$('copy').onclick=async e=>{try{await navigator.clipboard.writeText('jpgreen@cpp.edu');e.target.textContent='Copied'}catch{e.target.textContent='Copy failed'}};
+}
+</script></body></html>
