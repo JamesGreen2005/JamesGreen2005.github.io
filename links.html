@@ -3,28 +3,28 @@
 <title>James Green links</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Website, résumé, LinkedIn and email for James Green, Electronic Systems Engineering student at Cal Poly Pomona.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+<meta name="theme-color" content="#eceeea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23046a45'/%3E%3Cg fill='%23fff'%3E%3Crect x='11' y='7' width='10' height='18' rx='3'/%3E%3Crect x='6' y='6' width='4' height='7' rx='1'/%3E%3Crect x='22' y='6' width='4' height='7' rx='1'/%3E%3Crect x='6' y='19' width='4' height='7' rx='1'/%3E%3Crect x='22' y='19' width='4' height='7' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;background:#0a0d0b;color:#fff;font:17px/1.4 Barlow,system-ui,sans-serif;display:grid;place-items:center;padding:20px}
-main{width:100%;max-width:420px;text-align:center}
-img{display:block;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent);width:200px;height:auto;margin:0 auto}
-h1{font:700 38px/1.1 "Barlow Semi Condensed",sans-serif;margin:4px 0 6px}
-p{margin:0;color:#c2cbc6}
-nav{display:grid;gap:12px;margin-top:24px}
-a{display:block;padding:12px 18px;border:2px solid #5a645f;border-radius:6px;color:#fff;text-decoration:none;font-size:19px;font-weight:600}
-a span{display:block;font-size:15px;font-weight:400;color:#c2cbc6}
-a:hover{border-color:#1fcf62}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-a.main{background:#1fcf62;border-color:#1fcf62;color:#06110a}a.main span{color:#06110a}
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px}
+main{width:100%;max-width:440px}
+.photo{aspect-ratio:2;object-fit:cover;object-position:50% 86%;border-radius:16px}
+h1{font-size:44px;margin-top:20px}
+p{margin-top:8px;color:var(--soft)}
+.sign{margin-top:20px;padding:16px;border-radius:20px}.sign::before{inset:6px;border-radius:14px}
+.sign a{display:block;padding:10px 12px}
+.sign strong{display:block;font-size:26px;line-height:28px}
+.sign span{display:block;margin-top:0;font-size:16px;line-height:22px}
 </style></head><body><main>
-<img src="/img/swerve-hero.webp" width="1200" height="1080" alt="3D model of the SWERVE four-wheel-steer car">
+<img class="photo" src="/img/swerve-dusk.jpg" width="1200" height="1500" alt="SWERVE, a small four-wheel-steer robot car with glowing amber light strips, parked on grass at sunset">
 <h1>James Green</h1>
 <p>Electronic Systems Engineering student<br>Cal Poly Pomona</p>
-<nav aria-label="Links">
-<a class="main" href="/">Website<span>Projects, videos and skills</span></a>
-<a href="/James-Green-Resume.pdf?v=20261225b">Résumé<span>One-page PDF</span></a>
-<a href="https://www.linkedin.com/in/james-green-5748b8322/">LinkedIn<span>Connect with me</span></a>
-<a href="/#robotics">SWERVE autonomous car<span>See my main project in action</span></a>
-<a href="mailto:jpgreen@cpp.edu">Email<span>jpgreen@cpp.edu</span></a>
-</nav></main></body></html>
+<ul class="sign" aria-label="Links">
+<li><a href="/"><strong>Website</strong><span>Projects, videos and skills</span></a></li>
+<li><a href="/James-Green-Resume.pdf?v=20261225b"><strong>Résumé</strong><span>One-page PDF</span></a></li>
+<li><a href="https://www.linkedin.com/in/james-green-5748b8322/"><strong>LinkedIn</strong><span>Connect with me</span></a></li>
+<li><a href="/#swerve"><strong>SWERVE autonomous car</strong><span>See my main project in action</span></a></li>
+<li><a href="mailto:jpgreen@cpp.edu"><strong>Email</strong><span>jpgreen@cpp.edu</span></a></li>
+</ul>
+</main></body></html>
