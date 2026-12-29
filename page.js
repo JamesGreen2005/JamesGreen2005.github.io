@@ -26,4 +26,6 @@ document.querySelectorAll('figure>button').forEach(b=>{const m=b.querySelector('
 z.onclick=()=>z.close();
 const label=$('copy').querySelector('span');
 $('copy').onclick=async e=>{try{await navigator.clipboard.writeText('jpgreen@cpp.edu');label.textContent='Copied'}catch{label.textContent='Copy failed'}};
+// Late fonts move the page, so go to the linked section again once they are in.
+if(location.hash)document.fonts.ready.then(()=>$(location.hash.slice(1))?.scrollIntoView());
 }
